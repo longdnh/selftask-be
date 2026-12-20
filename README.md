@@ -1,5 +1,7 @@
 # Selftask backend
 
+Xem [mục lục tài liệu chung](docs/README.md) để tìm quy tắc từng tính năng, trạng thái và lịch sử triển khai của hai repo.
+
 Dùng Node.js và pnpm (đã thử với Node 26.15.0 và pnpm 12.30.1). Trong repo này, chạy `pnpm install --frozen-lockfile`, sau đó `PORT=3001 pnpm run start:dev`. Kiểm tra bằng `pnpm run check` và `pnpm run build`. Xem [hướng dẫn cho agent](AGENTS.md) trước khi sửa code.
 
 ## Làm việc với cả backend và frontend
@@ -9,6 +11,8 @@ Khi clone mới trên Linux hoặc macOS, đặt hai repo cạnh nhau trong `sel
 ```sh
 ln -s selftask-be/tools/workspace/guide.md AGENTS.md
 ln -s selftask-be/tools/workspace/Makefile Makefile
+ln -s selftask-be/PRODUCT.md PRODUCT.md
+ln -s selftask-be/docs docs
 make install
 make check
 ```

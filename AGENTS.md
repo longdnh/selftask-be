@@ -1,5 +1,6 @@
 # Selftask backend
 
+- Bắt đầu với [mục lục](docs/README.md) và tài liệu tính năng liên quan. Đối chiếu code, test và API đúng phạm vi. Tra [lịch sử](docs/implementation-history.md) theo tên tính năng khi cần. Khi thay đổi hành vi, cập nhật tài liệu, trạng thái và lịch sử theo hướng dẫn trong mục lục.
 - Repo này chứa API NestJS 12. Frontend nằm ở `../selftask-fe` nếu đã clone cùng workspace. Kiểm tra `git status --short` trước khi sửa và giữ nguyên thay đổi của người dùng.
 - Dùng pnpm với `pnpm-lock.yaml`. Chạy local bằng `PORT=3001 pnpm run start:dev` để dành cổng 3000 cho Next.js. Không đưa khóa hay nội dung `.env` vào code, log hoặc câu trả lời.
 - Theo luồng `src/main.ts` → `src/app.module.ts` → controller → service. Với tính năng mới, đặt module theo nghiệp vụ trong `src/<feature>/`. Controller xử lý HTTP, service giữ logic nghiệp vụ. Giữ đuôi `.js` cho import tương đối.

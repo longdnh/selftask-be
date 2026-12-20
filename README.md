@@ -1,3 +1,22 @@
+# Selftask backend
+
+Dùng Node.js và pnpm (đã thử với Node 26.15.0 và pnpm 12.30.1). Trong repo này, chạy `pnpm install --frozen-lockfile`, sau đó `PORT=3001 pnpm run start:dev`. Kiểm tra bằng `pnpm run check` và `pnpm run build`. Xem [hướng dẫn cho agent](AGENTS.md) trước khi sửa code.
+
+## Làm việc với cả backend và frontend
+
+Khi clone mới trên Linux hoặc macOS, đặt hai repo cạnh nhau trong `selftask/`. Từ thư mục cha đó, chạy một lần để tạo liên kết tới các file dùng chung.
+
+```sh
+ln -s selftask-be/tools/workspace/guide.md AGENTS.md
+ln -s selftask-be/tools/workspace/Makefile Makefile
+make install
+make check
+```
+
+Mở `selftask/` trong Codex để làm việc trên cả hai repo. Chạy `make dev` để khởi động API trên cổng 3001 và web trên cổng 3000. Dùng `make be` hoặc `make fe` để chạy riêng, `make build` để build cả hai. Nếu chỉ làm backend, mở trực tiếp `selftask-be/`.
+
+## Tài liệu NestJS đi kèm
+
 <p align="center">
   <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
 </p>

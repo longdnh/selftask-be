@@ -1,4 +1,11 @@
-# AGENTS.md
+# Selftask backend
+
+- Repo này chứa API NestJS 12. Frontend nằm ở `../selftask-fe` nếu đã clone cùng workspace. Kiểm tra `git status --short` trước khi sửa và giữ nguyên thay đổi của người dùng.
+- Dùng pnpm với `pnpm-lock.yaml`. Chạy local bằng `PORT=3001 pnpm run start:dev` để dành cổng 3000 cho Next.js. Không đưa khóa hay nội dung `.env` vào code, log hoặc câu trả lời.
+- Theo luồng `src/main.ts` → `src/app.module.ts` → controller → service. Với tính năng mới, đặt module theo nghiệp vụ trong `src/<feature>/`. Controller xử lý HTTP, service giữ logic nghiệp vụ. Giữ đuôi `.js` cho import tương đối.
+- Khi cần, đọc đúng hướng dẫn trong `.agents/skills/` theo việc đang làm, ví dụ `nestjs-feature/SKILL.md` cho route và `nestjs-testing/SKILL.md` cho test.
+- Khi sửa API, đối chiếu route, kiểu dữ liệu, mã HTTP và lỗi với frontend nếu có. Thêm hoặc cập nhật test Supertest trong `test/*.e2e-spec.ts` cho hành vi HTTP và test Vitest `*.spec.ts` cạnh service cho logic mới. Nếu phạm vi chỉ là backend, ghi rõ phần frontend cần cập nhật.
+- Chạy `pnpm run check` (Oxlint, TypeScript, unit, e2e). Chạy thêm `pnpm run build` khi thay đổi module, cấu hình hoặc dependency. Báo lệnh đã chạy và phần chưa kiểm chứng.
 
 ## NestJS
 
@@ -27,7 +34,7 @@ A route handler can return a web `Response`, a `ReadableStream` or an async gene
 
 Nest's packages are ESM only, and this project is ESM too: relative imports end in `.js`, `__dirname` doesn't exist (use `import.meta.dirname`), and tests run on Vitest, so mocks are `vi.fn()`, not `jest.fn()`.
 
-In this project, `src/main.ts` creates the app and listens on `PORT` (3000 by default), `src/app.module.ts` is the root module that imports the others, and `AppController` and `AppService` are samples. Unit tests sit beside the code as `*.spec.ts` and the e2e test is in `test/`; Vitest runs them (`npm test`, `npm run test:e2e`).
+In this project, `src/main.ts` listens on `PORT` (3000 by default). `AppController` and `AppService` are samples. Run Vitest with `pnpm run test` or `pnpm run test:e2e`.
 
 When a task says how to test, follow it. When it says nothing, cover the behaviour you change with focused tests rather than adding broad e2e suites.
 

@@ -122,4 +122,142 @@ describe('Selftask HTTP', () => {
   ])('rejects invalid goal %j', async (input) => {
     await request(app.getHttpServer()).post('/goals').send(input).expect(400);
   });
+
+  it('edits and clears optional fields, preserving old monthly targets', async () => {
+    const api = request(app.getHttpServer());
+    const id = randomUUID();
+    const url = '/goals/' + id;
+    const {
+      body: [group],
+    } = await api.get('/categories').expect(200);
+    await api
+      .post('/goals')
+      .send({ id, name: 'First', targetSessions: 2, currentValue: 0 })
+      .expect(201);
+    await client.query(
+      "INSERT INTO goal_monthly_targets VALUES ($1, '2020-01-01', 7)",
+      [id],
+    );
+    const changes = {
+      name: 'Second',
+      targetSessions: 8,
+      categoryId: group.id,
+      unit: 'km',
+      deadline: '2029-01-01',
+      targetValue: 5,
+    };
+    const updated = await api.patch(url).send(changes).expect(200);
+    expect(updated.body).toEqual({ ...changes, id, currentValue: 0 });
+    await api.patch(url).send({ unit: 'm', targetSessions: 30 }).expect(409);
+    await api
+      .patch(url)
+      .send({ categoryId: randomUUID(), targetSessions: 30 })
+      .expect(400);
+    const cleared = await api
+      .patch(url)
+      .send({ deadline: null, categoryId: null, targetValue: null })
+      .expect(200);
+    expect(cleared.body).toMatchObject({
+      unit: 'km',
+      targetSessions: 8,
+      deadline: null,
+      categoryId: null,
+      targetValue: null,
+    });
+    const removed = await api
+      .patch(url)
+      .send({ targetSessions: null })
+      .expect(200);
+    expect(removed.body.targetSessions).toBeNull();
+    expect(
+      (
+        await client.query(
+          'SELECT target_sessions FROM goal_monthly_targets WHERE goal_id=$1',
+          [id],
+        )
+      ).rows,
+    ).toEqual([{ target_sessions: 7 }]);
+    await api.patch(url).send({ targetSessions: 10 }).expect(200);
+    const listing = await api.get('/goals').expect(200);
+    expect(listing.body).toContainEqual({
+      ...removed.body,
+      targetSessions: 10,
+    });
+  });
+
+  it('tracks measurements once, newest first, separately from editing the goal', async () => {
+    const api = request(app.getHttpServer());
+    const id = randomUUID();
+    await api
+      .post('/goals')
+      .send({ id, name: 'English', currentValue: 5, unit: 'band' })
+      .expect(201);
+    const url = '/goals/' + id + '/progress';
+    const entry = { id: randomUUID(), value: 6.5 };
+    const saved = await api.post(url).send(entry).expect(201);
+    await api.post(url).send(entry).expect(201, saved.body);
+    await api
+      .post(url)
+      .send({ ...entry, value: 7 })
+      .expect(409);
+    await api
+      .post(url)
+      .send({ ...entry, value: null })
+      .expect(400);
+    const { body } = await api.get(url).expect(200);
+    expect(body).toEqual([saved.body, expect.objectContaining({ value: 5 })]);
+    const updated = await api
+      .patch('/goals/' + id)
+      .send({ name: 'IELTS Academic' })
+      .expect(200);
+    expect(updated.body.currentValue).toBe(6.5);
+    await api.get(url).expect(200, body);
+  });
+
+  it('archives and restores without losing the history or changing other goals', async () => {
+    const api = request(app.getHttpServer());
+    const id = randomUUID();
+    const url = '/goals/' + id;
+    const { body: goal } = await api
+      .post('/goals')
+      .send({ id, name: 'Run', currentValue: 4, targetSessions: 10 })
+      .expect(201);
+    const { body: records } = await api.get(url + '/progress').expect(200);
+    await api.patch(url).send({ archived: true }).expect(200, goal);
+    await api.patch(url).send({ archived: true }).expect(200, goal);
+    expect((await api.get('/goals')).body).not.toContainEqual(goal);
+    expect((await api.get('/goals/archived')).body).toContainEqual(goal);
+    await api.patch(url).send({ name: 'No' }).expect(409);
+    await api
+      .post(url + '/progress')
+      .send({ id: randomUUID(), value: 10 })
+      .expect(409);
+    await api.get(url + '/progress').expect(200, records);
+    await api.patch(url).send({ archived: false }).expect(200, goal);
+    expect((await api.get('/goals/archived')).body).not.toContainEqual(goal);
+    expect((await api.get('/goals')).body).toContainEqual(goal);
+    await api.get(url + '/progress').expect(200, records);
+  });
+
+  it('rejects malformed patches and distinguishes nonexistent goals', async () => {
+    const api = request(app.getHttpServer());
+    const url = '/goals/' + randomUUID();
+    await api.get('/goals/bad/progress').expect(400);
+    await api.get(url + '/progress').expect(404);
+    await api
+      .post(url + '/progress')
+      .send({ id: randomUUID(), value: 1 })
+      .expect(404);
+    await api.patch(url).send({ name: 'New' }).expect(404);
+    for (const body of [
+      {},
+      { currentValue: 7 },
+      { archived: true, name: 'oops' },
+      { targetSessions: 0 },
+      { name: '  ' },
+      { name: null },
+    ]) {
+      await api.patch(url).send(body).expect(400);
+    }
+  });
 });

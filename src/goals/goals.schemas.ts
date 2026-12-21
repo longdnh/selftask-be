@@ -23,3 +23,28 @@ export const createGoalSchema = z.strictObject({
 });
 
 export type CreateGoal = z.infer<typeof createGoalSchema>;
+
+export const goalIdSchema = z.uuid().toLowerCase();
+const fields = createGoalSchema.shape;
+
+export const updateGoalSchema = z.union([
+  z.strictObject({ archived: z.boolean() }),
+  z
+    .strictObject({
+      name: fields.name.optional(),
+      categoryId: fields.categoryId.nullable(),
+      targetSessions: fields.targetSessions.nullable(),
+      targetValue: fields.targetValue.nullable(),
+      unit: fields.unit.nullable(),
+      deadline: fields.deadline.nullable(),
+    })
+    .refine((body) => Object.keys(body).length > 0),
+]);
+
+export type UpdateGoal = z.infer<typeof updateGoalSchema>;
+
+export const addProgressSchema = z.strictObject({
+  id: z.uuid().toLowerCase(),
+  value: z.number(),
+});
+export type AddProgress = z.infer<typeof addProgressSchema>;

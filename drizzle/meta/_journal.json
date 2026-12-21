@@ -8,6 +8,13 @@
       "when": 1797818968124,
       "tag": "0000_goals",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797820934692,
+      "tag": "0001_archive_goals",
+      "breakpoints": true
     }
   ]
 }

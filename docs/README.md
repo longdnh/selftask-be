@@ -6,7 +6,7 @@ Selftask là ứng dụng cá nhân giúp tự xếp lịch tháng, đánh dấu
 
 | Việc cần làm | Đọc trước | Trạng thái triển khai |
 | --- | --- | --- |
-| Tạo mục tiêu, đặt số buổi, ghi kết quả | [Goals · Mục tiêu](features/goals.md) · [API](architecture/goals-api.md) | Một phần, tạo và xem danh sách |
+| Tạo và sửa mục tiêu, đặt số buổi, ghi kết quả, lưu trữ và khôi phục | [Goals · Mục tiêu](features/goals.md) · [API](architecture/goals-api.md) | Đã triển khai quản lý mục tiêu. Đếm buổi chờ Planner và Today |
 | Phân bổ hoạt động, đổi ngày, cam kết hay linh hoạt | [Planner · Lịch tháng](features/planner.md) | Chưa triển khai |
 | Đánh dấu một hoạt động, bỏ qua, xử lý cuối ngày | [Today · Hôm nay](features/today.md) | Chưa triển khai |
 | Tính tỷ lệ giữ cam kết, đếm buổi và ngày | [Insights · Thống kê](features/insights.md) | Chưa triển khai |
@@ -16,8 +16,8 @@ Selftask là ứng dụng cá nhân giúp tự xếp lịch tháng, đánh dấu
 
 ## Điểm vào code hiện tại
 
-- **Backend** nhận `GET /categories`, `GET /goals` và `POST /goals` trong `selftask-be/src/goals/`. Test HTTP tại `selftask-be/test/app.e2e-spec.ts`.
-- **Frontend** có trang `selftask-fe/app/page.tsx`, form và bộ lọc trong `selftask-fe/app/goal-board.tsx`. Xem rewrite tại `selftask-fe/next.config.ts`.
+- **Backend** xử lý nhóm, mục tiêu, lưu trữ và lịch sử kết quả tại `selftask-be/src/goals/` trong `goals.controller.ts`, `goals.schemas.ts` và `goals.service.ts`. Test HTTP tại `selftask-be/test/app.e2e-spec.ts`.
+- **Frontend** ở `selftask-fe/app/`. Từ `page.tsx` xem danh sách và bộ lọc trong `goal-board.tsx`, tạo và sửa trong `goal-form.tsx`, kết quả và xác nhận trong `goal-dialog.tsx`. Xem cách gọi API tại `goals-api.ts` và rewrite tại `selftask-fe/next.config.ts`.
 - **Dữ liệu** dùng Drizzle trong `selftask-be/src/database/` và migration ở `selftask-be/drizzle/`. Từ workspace chạy `make dev` để chuẩn bị PostgreSQL và khởi động hai app. `make db-stop` dừng database và giữ volume.
 
 ## Cách dùng và cập nhật

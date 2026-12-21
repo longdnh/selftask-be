@@ -22,12 +22,12 @@ Một người dùng mới có thể tạo mục tiêu, xếp lịch cho hôm na
 | Hoạt động | Mục tiêu, ngày, mức cam kết, trạng thái thực hiện | Cùng một ngày có thể có nhiều hoạt động độc lập |
 | Kết quả đo được | Mục tiêu, giá trị, đơn vị, thời điểm ghi nhận | Điểm thi hoặc quãng đường thay đổi độc lập với số buổi |
 
-Migration đầu tiên đã chạy trên PostgreSQL. Bản SQL thử nghiệm 5 bảng chỉ dùng bảng tạm và độc lập với migration.
+Hai migration Goals đã chạy trên PostgreSQL. Bản SQL thử nghiệm 5 bảng chỉ dùng bảng tạm và độc lập với migration.
 
 ## Thứ tự đề xuất
 
-1. Đã kiểm tra luồng tạo và đọc lại mục tiêu qua API và giao diện, tên rỗng, lỗi lưu và tải lại trang.
+1. Đã kiểm tra tạo, sửa, ghi kết quả, lưu trữ, khôi phục mục tiêu qua API và giao diện, gồm cả tên rỗng, lỗi lưu và tải lại trang.
 2. Bổ sung xếp một hoạt động theo ngày và cập nhật trạng thái. Kiểm tra hai hoạt động cùng ngày và việc gửi lại yêu cầu.
-3. Thêm thống kê cơ bản theo các ví dụ nghiệm thu. Sau đó mở rộng lịch lặp lại, cảnh báo phân bổ và ghi kết quả đo được.
+3. Thêm thống kê cơ bản theo các ví dụ nghiệm thu. Sau đó mở rộng lịch lặp lại và cảnh báo phân bổ.
 
 Việc tích hợp đăng nhập, tự động xếp lịch và soạn lộ trình học nằm ngoài luồng này.

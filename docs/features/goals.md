@@ -4,7 +4,13 @@
 
 ## Đã triển khai
 
-Tạo, xem và lọc theo nhóm ở trang chủ. Có thể đặt chỉ tiêu tháng hiện tại, kết quả ban đầu, đích, đơn vị và hạn khi tạo. Xem [API và quy tắc thử lại](../architecture/goals-api.md). Ba nhóm ban đầu được tạo sẵn, có thể để mục tiêu chưa phân nhóm. Chưa có sửa, xóa, thêm nhóm, cập nhật kết quả sau khi tạo hoặc đếm buổi từ Planner.
+Trang chủ có hai danh sách **Đang theo dõi** và **Đã lưu trữ**. Có thể lọc theo ba nhóm tạo sẵn hoặc để mục tiêu chưa phân nhóm khi tạo và sửa. Xem [API và quy tắc thử lại](../architecture/goals-api.md).
+
+- **Chỉnh sửa** cho phép đổi tên, nhóm, số buổi tháng này, đích, đơn vị và hạn. Xóa hoặc đổi số buổi chỉ tác động đến tháng hiện tại theo giờ Việt Nam. Các tháng khác giữ nguyên.
+- **Kết quả** cho phép ghi một số đo mới và xem lịch sử theo thời gian, mới nhất trước. Kết quả ban đầu khi tạo cũng xuất hiện trong lịch sử. Có thể bổ sung đơn vị còn thiếu. Khi đã có cả đơn vị và số đo, đơn vị được khóa để các lần đo vẫn so sánh được.
+- **Lưu trữ** cần xác nhận. Mục tiêu vẫn giữ chỉ tiêu và lịch sử. Trong **Đã lưu trữ**, có thể xem lại kết quả và **Khôi phục** để tiếp tục sửa hoặc ghi thêm.
+
+Chưa có xóa vĩnh viễn, sửa số đo cũ, thêm nhóm, sao chép chỉ tiêu sang tháng khác hay đếm buổi từ lịch.
 
 ## Đã thống nhất
 
@@ -33,4 +39,4 @@ Người dùng cập nhật kết quả khi có số liệu mới. Kết quả g
 | Nhập tên toàn khoảng trắng | Không tạo mục tiêu, giữ dữ liệu đã nhập để sửa |
 | Sang tháng mới sau khi ghi kết quả | Bắt đầu đếm buổi của tháng mới, vẫn thấy kết quả gần nhất |
 
-**Cần làm rõ** khi đổi chỉ tiêu giữa tháng, có áp dụng cho các tháng sau hay chỉ tháng đang xem?
+**Còn mở** khi có Planner, người dùng sẽ đặt chỉ tiêu từng tháng hay có thêm tùy chọn sao chép từ tháng trước?

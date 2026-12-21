@@ -2,7 +2,7 @@
 
 [Trang tra cứu](../README.md) · [Luồng đầu tiên](../first-flow.md) · [SQL thử nghiệm](database-check.sql)
 
-**Cập nhật 21/12/2026.** PostgreSQL 17 và Drizzle đã chạy cho [Goals](goals-api.md). Nguồn chính xác cho các bảng đang chạy là `selftask-be/src/database/schema.ts` và `selftask-be/drizzle/0000_goals.sql`. Mô hình dưới đây mô tả cả phần dự kiến. Migration hiện có 4 bảng, bổ sung `goals.created_at` để sắp xếp, chưa có `archived_at` hay bảng `activities`. Các quy tắc về ngày đến hạn và học bù vẫn là đề xuất.
+**Cập nhật 21/12/2026.** PostgreSQL 17 và Drizzle đã chạy cho [Goals](goals-api.md). Xem `selftask-be/src/database/schema.ts` và các migration trong `selftask-be/drizzle/`. `0000_goals.sql` tạo 4 bảng, `0001_archive_goals.sql` thêm `goals.archived_at` có thể để trống. Sau nâng cấp, mục tiêu cũ vẫn nằm trong danh sách đang theo dõi. Bảng `activities`, các quy tắc về ngày đến hạn và học bù vẫn là đề xuất.
 
 ## Mô hình 5 bảng
 
@@ -27,6 +27,7 @@ erDiagram
         numeric target_value
         text unit
         date deadline
+        timestamptz created_at
         timestamptz archived_at
     }
     activities {
@@ -64,7 +65,7 @@ Một người dùng, không có bảng tài khoản. PostgreSQL chạy bằng D
 
 ## Mục tiêu và chỉ tiêu
 
-- Sửa chỉ tiêu của tháng đang xem chỉ thay đổi đúng dòng của tháng đó. Khi tạo tháng mới, đề xuất cho phép sao chép chỉ tiêu theo lựa chọn của người dùng. Không tự ghi đè tháng khác.
+- API chỉ sửa hoặc bỏ chỉ tiêu tháng hiện tại theo giờ Việt Nam. Khi tạo tháng mới, đề xuất cho phép sao chép chỉ tiêu theo lựa chọn của người dùng. Không tự ghi đè tháng khác.
 - Mỗi mục tiêu có một thước đo số tùy chọn, ví dụ điểm IELTS hoặc km trong một lần chạy. Lưu đích hiện tại ở `goals.target_value`. Lấy số đo gần nhất theo `measured_at DESC, id DESC`. Chưa có số đo thì hiển thị “Chưa ghi nhận”. Nhập một lần đo cũ không đẩy kết quả mới hơn ra khỏi vị trí hiện tại.
 - Giữ cùng đơn vị cho mọi số đo của một mục tiêu. Nếu muốn đổi đơn vị sau khi có dữ liệu, cần chuyển đổi cả lịch sử hoặc tạo mục tiêu riêng. Mô hình này chưa theo dõi lịch sử thay đổi đích, nhiều thước đo đồng thời hay điểm số định tính.
 - Tính số buổi từ hoạt động đã hoàn thành. Gộp hoạt động theo mục tiêu và tháng trước khi ghép với chỉ tiêu hoặc kết quả. Nối trực tiếp nhiều buổi với nhiều lần đo sẽ nhân số dòng và làm sai thống kê.

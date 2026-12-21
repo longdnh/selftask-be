@@ -32,6 +32,7 @@ export const goals = pgTable(
     targetValue: numeric('target_value', { mode: 'number' }),
     unit: text(),
     deadline: date(),
+    archivedAt: timestamp('archived_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),

@@ -6,6 +6,8 @@ Tra theo tên tính năng trong [mục lục](README.md). Đường dẫn mã ng
 
 | Ngày | Repo và commit | Hạng mục | Thay đổi |
 | --- | --- | --- | --- |
+| 2026-12-21 | `selftask-fe` · `aed4244` | Today | Trang Hôm nay và ghi nhận muộn trong Planner. Đã thử Chromium, kể cả mất phản hồi và hoàn tác. |
+| 2026-12-21 | `selftask-be` · `53ecbcc` | Today | PATCH hoàn thành và hoàn tác, kiểm tra ngày, lưu thời điểm trên buổi gốc. Đã thử ghi muộn qua tháng. |
 | 2026-12-21 | `selftask-be` · `e453995` | Planner | API lịch và migration 0002. Đã kiểm tra nâng cấp và gửi lại yêu cầu. |
 | 2026-12-21 | `selftask-fe` · `3c0ce0f` | Planner | Lịch tháng và phân bổ. Đã thử Chromium gồm dời qua tháng và gỡ buổi. |
 | 2026-12-21 | `selftask-fe` · `2ec86f5` | Goals | Form tạo và sửa, hộp thoại kết quả, lưu trữ và khôi phục trong `selftask-fe/app/`. Đã thử Chromium, gồm gửi lại sau mất phản hồi. |
@@ -23,8 +25,10 @@ Kiểm tra ngày 20/12/2026 đã xác nhận 32 liên kết nội bộ và 4 mã
 
 ## Chưa commit trong workspace
 
-- **2026-12-21 · Today · BE** — [API hoàn thành và hoàn tác](features/today.md) ở `selftask-be/src/planner/`, dùng lại checked_at. Test tại `planner.service.spec.ts` và `selftask-be/test/app.e2e-spec.ts` gồm thử lại, ghi nhận muộn qua tháng, chặn ngày tương lai và lịch đã thay đổi.
-- **2026-12-21 · Today · FE** — `selftask-fe/app/today/`, `app/activities.tsx` và `app/planner/planner.tsx`. Đã chạy `make check`, `make build` và Chromium với DB riêng, gồm ngày trống, hai mức cam kết, mất phản hồi, tải lại, hoàn tác và kiểm tra chiều rộng 320–1340 px. Kịch bản UI chạy tạm. Chưa thử để trình duyệt mở qua nửa đêm thật.
+- **2026-12-21 · Planner · BE** — `selftask-be/src/planner/` trả tên nhóm, cho đặt chỉ tiêu tương lai và tạo nhiều buổi mỗi tuần trong một giao dịch. `selftask-be/test/app.e2e-spec.ts` kiểm tra thử lại, rollback, sửa riêng và chỉ tiêu độc lập. Không có migration mới.
+- **2026-12-21 · Insights và Planner · FE** — `selftask-fe/app/insights/`, `app/planner/` và `app/activities.tsx`. Đếm buổi, ngày và cam kết đã đến hạn, xem trước lịch tuần và cảnh báo trùng. `selftask-fe/test/insights.test.mjs` kiểm tra công thức. Khi review đã sửa liên kết về đúng tháng từ báo cáo và trạng thái tải lại lịch.
+- **2026-12-21 · Chuẩn bị bản local** — Thêm `make start` tại `selftask-be/tools/workspace/Makefile` và [hướng dẫn](release.md). Đã chạy `make check` (5 unit BE, 21 HTTP, 5 test FE), `make build`, Chromium 320–1340 px trên bản production tách riêng. Đã thử mất phản hồi khi lưu 5 buổi, tự chuyển Today qua 01/01 với đồng hồ giả lập và khôi phục 8 buổi từ bản sao thử. Đã kiểm tra `make start` bằng DB trống trên cổng riêng, sau đó đồng bộ lại dependency BE bằng lockfile và chạy lại check, build. Chưa phát hành.
+- **2026-12-21 · Trang chủ · FE** — `selftask-fe/app/goal-board.tsx` và `today-panel.tsx` hiển thị buổi hôm nay và số buổi thực tế trên thẻ. `goal-dialog.tsx` mở form tạo mới, `goal-form.tsx` tách số buổi và kết quả đo. Dùng API cũ. Đã chạy check và build FE, thử Chromium 320–1340 px gồm bàn phím, tạo chỉ với tên, nhập đích khi chưa có số đo, mất phản hồi, đổi tên, đánh dấu, hoàn tác và tải lại lịch sau lỗi. Chưa có nội dung bài học riêng.
 
 ## Cách ghi thay đổi tiếp theo
 

@@ -435,4 +435,95 @@ describe('Selftask HTTP', () => {
       (await api.get('/activities?month=2020-01')).body.activities,
     ).toContainEqual(body);
   });
+  it('prepares January targets independently and reads goal groups', async () => {
+    const api = request(app.getHttpServer());
+    const goalId = randomUUID();
+    const {
+      body: [category],
+    } = await api.get('/categories');
+    await api
+      .post('/goals')
+      .send({
+        id: goalId,
+        name: 'Run',
+        categoryId: category.id,
+        targetSessions: 3,
+      })
+      .expect(201);
+    const url = '/activities/targets/' + goalId;
+    const body = { month: '2099-01', targetSessions: 8 };
+    await api
+      .put(url)
+      .send(body)
+      .expect(200, { goalId, ...body });
+    await api
+      .put(url)
+      .send({ ...body, targetSessions: 0 })
+      .expect(400);
+    await api
+      .put(url)
+      .send({ ...body, month: '2020-12' })
+      .expect(409);
+    const read = async (month: string) =>
+      (await api.get('/activities' + month).expect(200)).body.goals.find(
+        (g: { id: string }) => g.id === goalId,
+      );
+    expect(await read('?month=2099-01')).toMatchObject({
+      category: category.name,
+      targetSessions: 8,
+    });
+    expect((await read('')).targetSessions).toBe(3);
+    await api
+      .put(url)
+      .send({ ...body, targetSessions: null })
+      .expect(200);
+    expect((await read('?month=2099-01')).targetSessions).toBeNull();
+  });
+  it('creates weekly sessions atomically and allows moving a single occurrence', async () => {
+    const api = request(app.getHttpServer());
+    const goalId = randomUUID(),
+      id = randomUUID();
+    await api.post('/goals').send({ id: goalId, name: 'Weekly' }).expect(201);
+    const url = '/activities/weekly';
+    const session = {
+      goalId,
+      scheduledOn: '2099-01-02',
+      commitment: 'flexible',
+    };
+    const body = {
+      ...session,
+      id,
+      repeatIds: [randomUUID(), randomUUID(), randomUUID(), randomUUID()],
+    };
+    const { body: saved } = await api.post(url).send(body).expect(201);
+    expect(
+      saved.map((row: { scheduledOn: string }) => row.scheduledOn),
+    ).toEqual([
+      '2099-01-02',
+      '2099-01-09',
+      '2099-01-16',
+      '2099-01-23',
+      '2099-01-30',
+    ]);
+    await api.post(url).send(body).expect(201, saved);
+    await api
+      .post(url)
+      .send({ ...body, repeatIds: [id] })
+      .expect(400);
+    await api
+      .post(url)
+      .send({ ...body, scheduledOn: '2099-01-06' })
+      .expect(400);
+    await api
+      .post(url)
+      .send({ ...body, repeatIds: [randomUUID()], commitment: 'committed' })
+      .expect(409);
+    await api
+      .put('/activities/' + id)
+      .send({ ...session, scheduledOn: '2099-01-04' })
+      .expect(200);
+    const plan = await api.get('/activities?month=2099-01').expect(200);
+    expect(plan.body.activities).toHaveLength(5);
+    expect(plan.body.activities.slice(1)).toEqual(saved.slice(1));
+  });
 });

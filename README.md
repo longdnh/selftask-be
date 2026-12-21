@@ -19,6 +19,8 @@ make check
 
 Mở `selftask/` trong Codex để làm việc trên cả hai repo. Chạy `make dev` để khởi động PostgreSQL, áp dụng migration và chạy API trên cổng 3001 cùng web trên [127.0.0.1:3000](http://127.0.0.1:3000). Chạy `make db` để chuẩn bị riêng database trước khi dùng `make be`. Dùng `make be` hoặc `make fe` để chạy riêng, `make build` để build cả hai. Nếu chỉ làm backend, mở trực tiếp `selftask-be/`.
 
+Sau khi chạy `make build`, dùng `make start` để khởi động bản production local. Xem [hướng dẫn bản đầu tiên](docs/release.md).
+
 ## Dữ liệu cục bộ
 
 `pnpm run db:setup` tạo mật khẩu ngẫu nhiên trong `.env` nếu file chưa có và biến môi trường chưa đặt. Nếu đã có file, tự đặt `POSTGRES_PASSWORD` trong file đó. Giữ nguyên mật khẩu khi dùng lại volume. Có thể chọn cổng khác bằng `POSTGRES_PORT` (mặc định 5433). Kết nối chỉ dùng `127.0.0.1`. Xem [API Goals](docs/architecture/goals-api.md).

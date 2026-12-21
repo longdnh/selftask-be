@@ -4,13 +4,14 @@
 
 ## Đã triển khai
 
-Trang chủ có hai danh sách **Đang theo dõi** và **Đã lưu trữ**. Có thể lọc theo ba nhóm tạo sẵn hoặc để mục tiêu chưa phân nhóm khi tạo và sửa. Xem [API và quy tắc thử lại](../architecture/goals-api.md).
+Đặt trước số buổi tháng sau trong [Lịch tháng](planner.md). Trang chủ có hai danh sách **Đang theo dõi** và **Đã lưu trữ**. Có thể lọc theo ba nhóm tạo sẵn hoặc để mục tiêu chưa phân nhóm khi tạo và sửa. Xem [API và quy tắc thử lại](../architecture/goals-api.md).
 
+- **Thêm mục tiêu** mở hộp thoại, chỉ cần nhập tên. Số buổi và thời hạn nằm riêng với kết quả đo được. Có thể để trống số buổi khi chưa biết nhịp học. Với IELTS, có thể đặt kết quả mong muốn 7 điểm và bổ sung điểm thi thử sau. Số buổi hoàn thành được đếm tự động từ lịch tháng, kể cả khi chưa có chỉ tiêu.
 - **Chỉnh sửa** cho phép đổi tên, nhóm, số buổi tháng này, đích, đơn vị và hạn. Xóa hoặc đổi số buổi chỉ tác động đến tháng hiện tại theo giờ Việt Nam. Các tháng khác giữ nguyên.
 - **Kết quả** cho phép ghi một số đo mới và xem lịch sử theo thời gian, mới nhất trước. Kết quả ban đầu khi tạo cũng xuất hiện trong lịch sử. Có thể bổ sung đơn vị còn thiếu. Khi đã có cả đơn vị và số đo, đơn vị được khóa để các lần đo vẫn so sánh được.
 - **Lưu trữ** cần xác nhận. Mục tiêu vẫn giữ chỉ tiêu và lịch sử. Trong **Đã lưu trữ**, có thể xem lại kết quả và **Khôi phục** để tiếp tục sửa hoặc ghi thêm.
 
-Chưa có xóa vĩnh viễn, sửa số đo cũ, thêm nhóm, sao chép chỉ tiêu sang tháng khác hay hiển thị số buổi hoàn thành ngay trên thẻ mục tiêu. Có thể xem số buổi trong [Today](today.md) và [Planner](planner.md).
+Chưa có xóa vĩnh viễn, sửa số đo cũ, thêm nhóm hay tự sao chép chỉ tiêu sang tháng khác. Có thể xem số buổi trong [Today](today.md) và [Planner](planner.md).
 
 ## Đã thống nhất
 

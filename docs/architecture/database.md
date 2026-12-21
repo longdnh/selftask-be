@@ -2,7 +2,7 @@
 
 [Trang tra cứu](../README.md) · [Luồng đầu tiên](../first-flow.md) · [SQL thử nghiệm](database-check.sql)
 
-**Cập nhật 21/12/2026.** PostgreSQL 17 và Drizzle đã chạy cho [Goals](goals-api.md). Xem `selftask-be/src/database/schema.ts` và các migration trong `selftask-be/drizzle/`. `0000_goals.sql` tạo 4 bảng, `0001_archive_goals.sql` thêm `goals.archived_at` có thể để trống. Sau nâng cấp, mục tiêu cũ vẫn nằm trong danh sách đang theo dõi. `0002_planner.sql` tạo bảng `activities` với ID, mục tiêu, ngày, mức cam kết, thời điểm hoàn thành và chỉ mục lịch. API [Today](../features/today.md) cập nhật checked_at trên chính dòng hoạt động và cho phép hoàn tác. Ba trường về lịch lặp và buổi bù trong sơ đồ cùng các quy tắc thống kê vẫn là đề xuất.
+**Cập nhật 21/12/2026.** PostgreSQL 17 và Drizzle đã chạy cho [Goals](goals-api.md). Xem `selftask-be/src/database/schema.ts` và các migration trong `selftask-be/drizzle/`. `0000_goals.sql` tạo 4 bảng, `0001_archive_goals.sql` thêm `goals.archived_at` có thể để trống. Sau nâng cấp, mục tiêu cũ vẫn nằm trong danh sách đang theo dõi. `0002_planner.sql` tạo bảng `activities` với ID, mục tiêu, ngày, mức cam kết, thời điểm hoàn thành và chỉ mục lịch. API [Today](../features/today.md) cập nhật checked_at trên chính dòng hoạt động và cho phép hoàn tác. Ba trường về chuỗi và buổi bù trong sơ đồ vẫn là đề xuất. [Insights](../features/insights.md) tính trực tiếp từ lịch.
 
 ## Mô hình 5 bảng
 
@@ -65,7 +65,7 @@ Một người dùng, không có bảng tài khoản. PostgreSQL chạy bằng D
 
 ## Mục tiêu và chỉ tiêu
 
-- API chỉ sửa hoặc bỏ chỉ tiêu tháng hiện tại theo giờ Việt Nam. Khi tạo tháng mới, đề xuất cho phép sao chép chỉ tiêu theo lựa chọn của người dùng. Không tự ghi đè tháng khác.
+- API Goals chỉ sửa tháng hiện tại. API Planner hỗ trợ thêm tháng tương lai. Khi tạo tháng mới, đề xuất cho phép sao chép chỉ tiêu theo lựa chọn của người dùng. Không tự ghi đè tháng khác.
 - Mỗi mục tiêu có một thước đo số tùy chọn, ví dụ điểm IELTS hoặc km trong một lần chạy. Lưu đích hiện tại ở `goals.target_value`. Lấy số đo gần nhất theo `measured_at DESC, id DESC`. Chưa có số đo thì hiển thị “Chưa ghi nhận”. Nhập một lần đo cũ không đẩy kết quả mới hơn ra khỏi vị trí hiện tại.
 - Giữ cùng đơn vị cho mọi số đo của một mục tiêu. Nếu muốn đổi đơn vị sau khi có dữ liệu, cần chuyển đổi cả lịch sử hoặc tạo mục tiêu riêng. Mô hình này chưa theo dõi lịch sử thay đổi đích, nhiều thước đo đồng thời hay điểm số định tính.
 - Tính số buổi từ hoạt động đã hoàn thành. Gộp hoạt động theo mục tiêu và tháng trước khi ghép với chỉ tiêu hoặc kết quả. Nối trực tiếp nhiều buổi với nhiều lần đo sẽ nhân số dòng và làm sai thống kê.
@@ -89,7 +89,7 @@ Một người dùng, không có bảng tài khoản. PostgreSQL chạy bằng D
 
 ## Lịch lặp, ghi dữ liệu và truy vấn
 
-1. **Lịch lặp.** Đề xuất tạo các lần lặp trong khoảng ngày người dùng đã chọn. Cặp `series_id, occurrence_on` xác định lần lặp ban đầu, giữ nguyên khi dời ngày. Khóa duy nhất ngăn tạo trùng khi chạy lại cùng chuỗi. Mỗi lần sửa mặc định chỉ ảnh hưởng buổi được chọn. Quy tắc lặp vô hạn và sửa cả chuỗi để xem xét sau.
+1. **Lịch lặp.** Bản đầu tạo các buổi riêng theo tuần đến cuối tháng, dùng một UUID mỗi buổi để thử lại. Đề xuất mở rộng sau này để tạo các lần lặp trong khoảng ngày người dùng đã chọn. Cặp `series_id, occurrence_on` xác định lần lặp ban đầu, giữ nguyên khi dời ngày. Khóa duy nhất ngăn tạo trùng khi chạy lại cùng chuỗi. Mỗi lần sửa mặc định chỉ ảnh hưởng buổi được chọn. Quy tắc lặp vô hạn và sửa cả chuỗi để xem xét sau.
 2. **Gửi lại yêu cầu.** Dùng lại UUID do phía gọi tạo cho cùng thao tác tạo mới. Nếu trùng ID, so sánh dữ liệu trước khi trả về bản ghi cũ hoặc báo xung đột. Khi đánh dấu, gửi trạng thái mong muốn, cập nhật có điều kiện theo ID và trạng thái trước đó. Tránh đảo trạng thái mỗi lần nhận yêu cầu.
 3. **Phân chia trách nhiệm.** SQL kiểm tra tên, khóa ngoại, chỉ tiêu, mức cam kết, cặp trường lịch lặp, ngày đánh dấu và tự tham chiếu. Khi tạo buổi bù, service khóa dòng gốc trong giao dịch ngắn và kiểm tra cùng mục tiêu, đã qua ngày, chưa hoàn thành. Khi sửa, bảo vệ các điều kiện này trong cùng giao dịch. Nếu sửa nhầm một buổi đã có buổi bù, cần người dùng xác nhận cách giữ hoặc tách liên kết.
 4. **Chỉ mục.** `activities(scheduled_on, goal_id)` cho lịch tháng và hôm nay, `activities(goal_id, scheduled_on)` cho lịch sử một mục tiêu. Khóa chính của chỉ tiêu hỗ trợ đọc một tháng theo mục tiêu. `progress_records(goal_id, measured_at DESC, id DESC)` hỗ trợ tìm kết quả mới nhất.

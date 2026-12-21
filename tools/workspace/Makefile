@@ -27,3 +27,13 @@ be:
 
 fe:
 	PORT=3000 pnpm -C selftask-fe run dev
+
+.PHONY: start start-api start-web
+start: db
+	$(MAKE) -j2 start-api start-web
+
+start-api:
+	PORT=3001 pnpm -C selftask-be run start:prod
+
+start-web:
+	PORT=3000 pnpm -C selftask-fe run start

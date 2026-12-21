@@ -2,7 +2,7 @@
 
 [Trang tra cứu](../README.md) · [Luồng đầu tiên](../first-flow.md) · [SQL thử nghiệm](database-check.sql)
 
-**Cập nhật 21/12/2026.** PostgreSQL 17 và Drizzle đã chạy cho [Goals](goals-api.md). Xem `selftask-be/src/database/schema.ts` và các migration trong `selftask-be/drizzle/`. `0000_goals.sql` tạo 4 bảng, `0001_archive_goals.sql` thêm `goals.archived_at` có thể để trống. Sau nâng cấp, mục tiêu cũ vẫn nằm trong danh sách đang theo dõi. Bảng `activities`, các quy tắc về ngày đến hạn và học bù vẫn là đề xuất.
+**Cập nhật 21/12/2026.** PostgreSQL 17 và Drizzle đã chạy cho [Goals](goals-api.md). Xem `selftask-be/src/database/schema.ts` và các migration trong `selftask-be/drizzle/`. `0000_goals.sql` tạo 4 bảng, `0001_archive_goals.sql` thêm `goals.archived_at` có thể để trống. Sau nâng cấp, mục tiêu cũ vẫn nằm trong danh sách đang theo dõi. `0002_planner.sql` tạo bảng `activities` với ID, mục tiêu, ngày, mức cam kết, thời điểm hoàn thành và chỉ mục lịch. API Planner chỉ xếp và chỉnh lịch, chưa ghi thời điểm hoàn thành. Ba trường về lịch lặp và buổi bù trong sơ đồ cùng các quy tắc thống kê vẫn là đề xuất.
 
 ## Mô hình 5 bảng
 

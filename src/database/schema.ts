@@ -81,3 +81,23 @@ export const progressRecords = pgTable(
     index('progress_latest').on(t.goalId, t.measuredAt.desc(), t.id.desc()),
   ],
 );
+
+export const activities = pgTable(
+  'activities',
+  {
+    id: uuid().primaryKey(),
+    goalId: uuid('goal_id')
+      .notNull()
+      .references(() => goals.id),
+    scheduledOn: date('scheduled_on').notNull(),
+    commitment: text({ enum: ['committed', 'flexible'] }).notNull(),
+    checkedAt: timestamp('checked_at', { withTimezone: true }),
+  },
+  (t) => [
+    check(
+      'activity_commitment',
+      sql`${t.commitment} in ('committed','flexible')`,
+    ),
+    index('activities_calendar').on(t.scheduledOn, t.goalId),
+  ],
+);

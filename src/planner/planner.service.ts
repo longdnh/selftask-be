@@ -1,0 +1,93 @@
+import {
+  Injectable,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
+import { and, eq, gte, lt, sql, isNotNull } from 'drizzle-orm';
+import { Database } from '../database/database.module.js';
+import {
+  activities as a,
+  goals as g,
+  monthlyTargets as t,
+} from '../database/schema.js';
+import type { Session } from './planner.schemas.js';
+
+export function localDay(now = new Date()) {
+  return new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+  }).format(now);
+}
+@Injectable()
+export class PlannerService {
+  constructor(private readonly database: Database) {}
+  async month(requested?: string) {
+    const today = localDay();
+    const month = requested ?? today.slice(0, 7);
+    const first = month + '-01';
+    const db = this.database.db;
+    const goals = await db
+      .select({
+        id: g.id,
+        name: g.name,
+        archived: isNotNull(g.archivedAt),
+        targetSessions: t.targetSessions,
+      })
+      .from(g)
+      .leftJoin(t, and(eq(t.goalId, g.id), eq(t.monthStart, first)))
+      .orderBy(g.name, g.id);
+    const activities = await db
+      .select()
+      .from(a)
+      .where(
+        and(
+          gte(a.scheduledOn, first),
+          lt(a.scheduledOn, sql`${first}::date + interval '1 month'`),
+        ),
+      )
+      .orderBy(a.scheduledOn, a.id);
+    return { today, month, goals, activities };
+  }
+  async write(id: string, data: Session | null, creating: boolean) {
+    return this.database.db.transaction(async (tx) => {
+      const today = localDay();
+      const byId = eq(a.id, id);
+      if (!creating) {
+        const [old] = await tx.select().from(a).where(byId).for('update');
+        if (!old) throw new NotFoundException('Không tìm thấy buổi');
+        if (old.scheduledOn < today || old.checkedAt)
+          throw new ConflictException('Buổi đã qua hoặc đã hoàn thành');
+      }
+      if (!data) {
+        await tx.delete(a).where(byId);
+        return { id };
+      }
+      if (data.scheduledOn < today) throw new ConflictException('Ngày đã qua');
+      const [goal] = await tx
+        .select({ archived: g.archivedAt })
+        .from(g)
+        .where(eq(g.id, data.goalId))
+        .for('share');
+      if (!goal) throw new NotFoundException('Không tìm thấy mục tiêu');
+      if (goal.archived) throw new ConflictException('Mục tiêu đã lưu trữ');
+      if (!creating) {
+        const [updated] = await tx.update(a).set(data).where(byId).returning();
+        return updated;
+      }
+      const [added] = await tx
+        .insert(a)
+        .values({ id, ...data })
+        .onConflictDoNothing()
+        .returning();
+      if (added) return added;
+      const [old] = await tx.select().from(a).where(byId);
+      if (
+        old &&
+        old.scheduledOn === data.scheduledOn &&
+        old.goalId === data.goalId &&
+        old.commitment === data.commitment
+      )
+        return old;
+      throw new ConflictException('Mã buổi đã được sử dụng');
+    });
+  }
+}

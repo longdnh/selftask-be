@@ -6,6 +6,8 @@ Tra theo tên tính năng trong [mục lục](README.md). Đường dẫn mã ng
 
 | Ngày | Repo và commit | Hạng mục | Thay đổi |
 | --- | --- | --- | --- |
+| 2026-12-21 | `selftask-fe` · `2ec86f5` | Goals | Form tạo và sửa, hộp thoại kết quả, lưu trữ và khôi phục trong `selftask-fe/app/`. Đã thử Chromium, gồm gửi lại sau mất phản hồi. |
+| 2026-12-21 | `selftask-be` · `bcfb5f0` | Goals | [API](architecture/goals-api.md) sửa, lưu trữ, khôi phục và ghi kết quả. Đã thử nâng cấp bằng `0001_archive_goals.sql` trên DB có dữ liệu. |
 | 2026-12-21 | `selftask-fe` · `dcb4b66` | Goals | Tạo, lọc và xem mục tiêu ở `selftask-fe/app/goal-board.tsx`. Đã thử trên Chromium với DB riêng, gồm mất phản hồi sau khi lưu. |
 | 2026-12-21 | `selftask-be` · `87151a6` | Goals và thiết kế dữ liệu | PostgreSQL 17, Docker Compose, Drizzle, migration 4 bảng và API tạo, đọc mục tiêu. Đã chạy lại migration, kiểm tra [ERD](architecture/database.md) và chạy [SQL thử nghiệm](architecture/database-check.sql) trên PGlite. |
 | 2026-12-20 | `selftask-fe` · `c3a4f6b` | Tài liệu frontend | Hướng dẫn đọc tài liệu chung trước khi sửa route, component và nơi gọi API. |
@@ -19,8 +21,8 @@ Kiểm tra ngày 20/12/2026 đã xác nhận 32 liên kết nội bộ và 4 mã
 
 ## Chưa commit trong workspace
 
-- **2026-12-21 · Goals · BE** — [API](architecture/goals-api.md) cho sửa, lưu trữ, khôi phục và lịch sử kết quả tại `selftask-be/src/goals/`. Test tại `goals.schemas.spec.ts` cùng thư mục và `selftask-be/test/app.e2e-spec.ts`. Đã nâng cấp PostgreSQL thử nghiệm có sẵn mục tiêu bằng `selftask-be/drizzle/0001_archive_goals.sql`, chạy lại migration và đọc được dữ liệu cũ. Đã chạy `make db` trên DB local.
-- **2026-12-21 · Goals · FE** — Tách form, hộp thoại và lời gọi API khỏi `selftask-fe/app/goal-board.tsx` sang `goal-form.tsx`, `goal-dialog.tsx` và `goals-api.ts`. Đã thử Chromium ở chiều rộng 320–1340 px với DB riêng, gồm nhập bằng bàn phím, tên trống, tải lại, mất phản hồi, gửi lại không trùng, bỏ chỉ tiêu tháng, xem lịch sử và khôi phục. Đã chạy `make check` và `make build` cho hai repo. Kịch bản trình duyệt chạy tạm, chưa có bộ test UI trong repo. Đếm buổi chờ Planner và Today.
+- **2026-12-21 · Planner · BE** — [Lịch tháng](features/planner.md) tại `selftask-be/src/planner/`, migration `selftask-be/drizzle/0002_planner.sql`. Test mốc nửa đêm ở `planner.service.spec.ts`, HTTP tại `selftask-be/test/app.e2e-spec.ts`. Đã chạy `make db`, `make check` và `make build`. Đã thử nâng cấp từ DB có mục tiêu và chạy migration hai lần.
+- **2026-12-21 · Planner · FE** — `selftask-fe/app/planner/` cho xếp, sửa, gỡ và xem phân bổ. Đã thử trên Chromium với PostgreSQL riêng, gồm gửi lại sau mất phản hồi, hai buổi cùng ngày, hủy sửa, chuyển tháng, gỡ buổi, tải lại và kiểm tra chiều rộng 320–1340 px. Kịch bản UI chạy tạm. Chưa có lịch lặp hoặc đánh dấu hoàn thành.
 
 ## Cách ghi thay đổi tiếp theo
 

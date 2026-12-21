@@ -260,4 +260,101 @@ describe('Selftask HTTP', () => {
       await api.patch(url).send(body).expect(400);
     }
   });
+  it('plans two commitments independently and moves one across months', async () => {
+    const api = request(app.getHttpServer());
+    const goalId = randomUUID(),
+      other = randomUUID();
+    for (const id of [goalId, other])
+      await api
+        .post('/goals')
+        .send({ id, name: 'Test', targetSessions: 8 })
+        .expect(201);
+    const url = '/activities';
+    const { body: plan } = await api.get(url).expect(200);
+    expect(plan.goals).toContainEqual(
+      expect.objectContaining({
+        id: goalId,
+        targetSessions: 8,
+        archived: false,
+      }),
+    );
+    const first = {
+      id: randomUUID(),
+      goalId,
+      scheduledOn: '2096-02-29',
+      commitment: 'committed',
+    };
+    const second = {
+      ...first,
+      id: randomUUID(),
+      goalId: other,
+      commitment: 'flexible',
+    };
+    for (const item of [first, first, second])
+      await api
+        .post(url)
+        .send(item)
+        .expect(201, { ...item, checkedAt: null });
+    await api
+      .post(url)
+      .send({ ...first, commitment: 'flexible' })
+      .expect(409);
+    const feb = url + '?month=2096-02';
+    expect((await api.get(feb).expect(200)).body.activities).toHaveLength(2);
+    const key = url + '/' + first.id;
+    const change = {
+      goalId: other,
+      scheduledOn: '2096-03-01',
+      commitment: 'flexible',
+    };
+    await api.put(key).send(change).expect(200);
+    expect((await api.get(feb)).body.activities).toEqual([
+      { ...second, checkedAt: null },
+    ]);
+    expect((await api.get(url + '?month=2096-03')).body.activities).toEqual([
+      { ...change, id: first.id, checkedAt: null },
+    ]);
+    await api.delete(key).expect(200);
+    await api.delete(key).expect(404);
+  });
+  it('protects old days, completed sessions and archived destinations', async () => {
+    const api = request(app.getHttpServer());
+    const goalId = randomUUID(),
+      id = randomUUID();
+    const data = { goalId, scheduledOn: '2097-01-01', commitment: 'committed' };
+    const url = '/activities';
+    await api.get(url + '?month=2026-13').expect(400);
+    await api
+      .post(url)
+      .send({ ...data, id })
+      .expect(404);
+    await api.post('/goals').send({ id: goalId, name: 'Run' }).expect(201);
+    await api
+      .post(url)
+      .send({ ...data, id, scheduledOn: '2097-02-29' })
+      .expect(400);
+    await api
+      .post(url)
+      .send({ ...data, id, scheduledOn: '2000-01-01' })
+      .expect(409);
+    await api
+      .post(url)
+      .send({ ...data, id })
+      .expect(201);
+    await api
+      .patch('/goals/' + goalId)
+      .send({ archived: true })
+      .expect(200);
+    const key = url + '/' + id;
+    await api.put(key).send(data).expect(409);
+    await client.query('UPDATE activities SET checked_at=now() WHERE id=$1', [
+      id,
+    ]);
+    await api.delete(key).expect(409);
+    await client.query(
+      "UPDATE activities SET checked_at=null, scheduled_on='2000-01-01' WHERE id=$1",
+      [id],
+    );
+    await api.delete(key).expect(409);
+  });
 });

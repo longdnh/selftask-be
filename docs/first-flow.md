@@ -1,6 +1,6 @@
 # Luồng đầu tiên của Selftask
 
-[Mục lục](README.md) · Đề xuất thứ tự phát triển. Bước 1 đã chạy được trên web và API. Các bước liên quan đến hoạt động chưa triển khai.
+[Mục lục](README.md) · Đề xuất thứ tự phát triển. Bước 1 và 2 đã chạy được trên web và API. Tiếp theo là đánh dấu trong Today.
 
 ## Trải nghiệm cần kiểm chứng
 
@@ -14,7 +14,7 @@ Một người dùng mới có thể tạo mục tiêu, xếp lịch cho hôm na
 
 ## Bước kỹ thuật tiếp theo
 
-Đã có [bản thiết kế dữ liệu và ERD](architecture/database.md). Bước tiếp theo là duyệt các quy tắc ngày, chỉ tiêu tháng và buổi bù, rồi thiết kế thao tác xếp lịch cho một mục tiêu đã lưu. Xem [API Goals hiện tại](architecture/goals-api.md). Ba khái niệm có vai trò khác nhau.
+Đã có [bản thiết kế dữ liệu và ERD](architecture/database.md). Bước tiếp theo là dùng các buổi đã xếp trong Planner để hiển thị Today và cập nhật checked_at. Xem [API Goals hiện tại](architecture/goals-api.md). Ba khái niệm có vai trò khác nhau.
 
 | Khái niệm | Dữ liệu cần phân biệt | Lý do |
 | --- | --- | --- |
@@ -22,12 +22,12 @@ Một người dùng mới có thể tạo mục tiêu, xếp lịch cho hôm na
 | Hoạt động | Mục tiêu, ngày, mức cam kết, trạng thái thực hiện | Cùng một ngày có thể có nhiều hoạt động độc lập |
 | Kết quả đo được | Mục tiêu, giá trị, đơn vị, thời điểm ghi nhận | Điểm thi hoặc quãng đường thay đổi độc lập với số buổi |
 
-Hai migration Goals đã chạy trên PostgreSQL. Bản SQL thử nghiệm 5 bảng chỉ dùng bảng tạm và độc lập với migration.
+Hai migration Goals và migration Planner đã chạy trên PostgreSQL. Bản SQL thử nghiệm 5 bảng chỉ dùng bảng tạm và độc lập với migration.
 
 ## Thứ tự đề xuất
 
 1. Đã kiểm tra tạo, sửa, ghi kết quả, lưu trữ, khôi phục mục tiêu qua API và giao diện, gồm cả tên rỗng, lỗi lưu và tải lại trang.
-2. Bổ sung xếp một hoạt động theo ngày và cập nhật trạng thái. Kiểm tra hai hoạt động cùng ngày và việc gửi lại yêu cầu.
+2. Đã kiểm tra xếp hai hoạt động cùng ngày và gửi lại yêu cầu. Còn thiếu thao tác cập nhật trạng thái.
 3. Thêm thống kê cơ bản theo các ví dụ nghiệm thu. Sau đó mở rộng lịch lặp lại và cảnh báo phân bổ.
 
 Việc tích hợp đăng nhập, tự động xếp lịch và soạn lộ trình học nằm ngoài luồng này.

@@ -7,10 +7,10 @@ Selftask là ứng dụng cá nhân giúp tự xếp lịch tháng, đánh dấu
 | Việc cần làm | Đọc trước | Trạng thái triển khai |
 | --- | --- | --- |
 | Tạo và sửa mục tiêu, đặt số buổi, ghi kết quả, lưu trữ và khôi phục | [Goals · Mục tiêu](features/goals.md) · [API](architecture/goals-api.md) | Đã triển khai quản lý mục tiêu. Đếm buổi chờ Planner và Today |
-| Phân bổ hoạt động, đổi ngày, cam kết hay linh hoạt | [Planner · Lịch tháng](features/planner.md) | Chưa triển khai |
+| Phân bổ hoạt động, đổi ngày, cam kết hay linh hoạt | [Planner · Lịch tháng](features/planner.md) | Một phần, xếp từng buổi và xem phân bổ. Chưa có lịch lặp |
 | Đánh dấu một hoạt động, bỏ qua, xử lý cuối ngày | [Today · Hôm nay](features/today.md) | Chưa triển khai |
 | Tính tỷ lệ giữ cam kết, đếm buổi và ngày | [Insights · Thống kê](features/insights.md) | Chưa triển khai |
-| Tra ERD, khóa, chỉ tiêu theo tháng, ngày địa phương và buổi bù | [Thiết kế cơ sở dữ liệu](architecture/database.md) · [SQL thử nghiệm](architecture/database-check.sql) | Đã chạy 4 bảng Goals trên PostgreSQL. Hoạt động còn ở thiết kế |
+| Tra ERD, khóa, chỉ tiêu theo tháng, ngày địa phương và buổi bù | [Thiết kế cơ sở dữ liệu](architecture/database.md) · [SQL thử nghiệm](architecture/database-check.sql) | Đã chạy 5 bảng trên PostgreSQL. Lịch lặp và buổi bù còn ở thiết kế |
 | Tìm thay đổi đã làm, lý do, commit và kiểm chứng | [Lịch sử triển khai](implementation-history.md) | Theo từng thay đổi |
 | Tiếp tục phát triển MVP | [Luồng đầu tiên và những quyết định còn mở](first-flow.md) | Đề xuất |
 

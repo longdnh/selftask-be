@@ -15,6 +15,13 @@
       "when": 1797820934692,
       "tag": "0001_archive_goals",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797821716974,
+      "tag": "0002_planner",
+      "breakpoints": true
     }
   ]
 }

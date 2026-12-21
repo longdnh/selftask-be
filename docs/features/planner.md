@@ -2,6 +2,27 @@
 
 [Trạng thái triển khai](../README.md) · [Phạm vi sản phẩm](../../PRODUCT.md)
 
+## Đã triển khai
+
+Tại `/planner`, chọn ngày từ hôm nay, mục tiêu đang theo dõi và mức Cam kết hoặc Linh hoạt. Mặc định là Cam kết. Mỗi buổi độc lập, kể cả nhiều buổi cùng mục tiêu và ngày. Sửa để đổi ngày, mục tiêu, mức cam kết hoặc xác nhận gỡ. Trước khi lưu, xem phân bổ dự kiến cho cả mục tiêu và tháng bị ảnh hưởng. Hủy giữ nguyên lịch. Chỉ tiêu lấy riêng từng tháng. Bảng phân bổ đếm số buổi đã xếp, chưa đo số buổi hoàn thành.
+
+Ngày tính theo Asia/Ho_Chi_Minh. Buổi đã qua hoặc hoàn thành chỉ xem được. Lưu trữ mục tiêu giữ các buổi cũ. Buổi tương lai của mục tiêu đã lưu trữ có thể gỡ hoặc chuyển sang mục tiêu đang theo dõi. Chưa có lịch lặp, buổi bù hoặc đánh dấu hoàn thành.
+
+### API nội bộ
+
+Web gọi qua tiền tố `/api`, không yêu cầu đăng nhập.
+
+| NestJS | Dữ liệu và phản hồi |
+| --- | --- |
+| `GET /activities?month=2027-02` | 200 trả `{today, month, goals, activities}`. Bỏ month lấy tháng hiện tại. Mỗi mục tiêu có id, name, archived và targetSessions. |
+| `POST /activities` | Gửi id và goalId dạng UUID, scheduledOn dạng YYYY-MM-DD, commitment là committed hoặc flexible. Trả 201 với dữ liệu trên và checkedAt ban đầu null. Thử lại cùng ID và dữ liệu tránh tạo trùng. |
+| `PUT /activities/:id` | Gửi đủ goalId, scheduledOn, commitment. Trả 200 với buổi sau thay đổi. |
+| `DELETE /activities/:id` | Gỡ một buổi còn được phép sửa. Trả 200 với id. |
+
+400 cho dữ liệu sai định dạng, 404 khi thiếu buổi hoặc mục tiêu, 409 khi trùng ID khác dữ liệu, chọn mục tiêu đã lưu trữ, ngày đã qua hoặc buổi đã hoàn thành.
+
+Code ở `selftask-be/src/planner/`, `selftask-be/src/database/schema.ts`, `selftask-fe/app/planner/` và `selftask-fe/next.config.ts`. Test tại `selftask-be/src/planner/planner.service.spec.ts` và `selftask-be/test/app.e2e-spec.ts`.
+
 ## Đã thống nhất
 
 Người dùng tự phân bổ mục tiêu trong tháng và tự điều chỉnh. Ứng dụng phân tích ảnh hưởng, không tự dời hoạt động. Ưu tiên một mục tiêu cần tập trung sâu mỗi ngày.

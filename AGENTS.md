@@ -2,7 +2,7 @@
 
 - Bắt đầu với [mục lục](docs/README.md) và tài liệu tính năng liên quan. Đối chiếu code, test và API đúng phạm vi. Tra [lịch sử](docs/implementation-history.md) theo tên tính năng khi cần. Khi thay đổi hành vi, cập nhật tài liệu, trạng thái và lịch sử theo hướng dẫn trong mục lục.
 - Repo này chứa API NestJS 12. Frontend nằm ở `../selftask-fe` nếu đã clone cùng workspace. Kiểm tra `git status --short` trước khi sửa và giữ nguyên thay đổi của người dùng.
-- Dùng pnpm với `pnpm-lock.yaml`. Chạy local bằng `PORT=3001 pnpm run start:dev` để dành cổng 3000 cho Next.js. Không đưa khóa hay nội dung `.env` vào code, log hoặc câu trả lời.
+- Dùng pnpm với `pnpm-lock.yaml`. Chạy `pnpm run db:setup` để khởi động PostgreSQL local và áp dụng migration, sau đó `PORT=3001 pnpm run start:dev` để dành cổng 3000 cho Next.js. Không đưa khóa hay nội dung `.env` vào code, log hoặc câu trả lời.
 - Theo luồng `src/main.ts` → `src/app.module.ts` → controller → service. Với tính năng mới, đặt module theo nghiệp vụ trong `src/<feature>/`. Controller xử lý HTTP, service giữ logic nghiệp vụ. Giữ đuôi `.js` cho import tương đối.
 - Khi cần, đọc đúng hướng dẫn trong `.agents/skills/` theo việc đang làm, ví dụ `nestjs-feature/SKILL.md` cho route và `nestjs-testing/SKILL.md` cho test.
 - Khi sửa API, đối chiếu route, kiểu dữ liệu, mã HTTP và lỗi với frontend nếu có. Thêm hoặc cập nhật test Supertest trong `test/*.e2e-spec.ts` cho hành vi HTTP và test Vitest `*.spec.ts` cạnh service cho logic mới. Nếu phạm vi chỉ là backend, ghi rõ phần frontend cần cập nhật.

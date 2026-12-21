@@ -2,7 +2,7 @@
 
 Xem [mục lục tài liệu chung](docs/README.md) để tìm quy tắc từng tính năng, trạng thái và lịch sử triển khai của hai repo.
 
-Dùng Node.js và pnpm (đã thử với Node 26.15.0 và pnpm 12.30.1). Trong repo này, chạy `pnpm install --frozen-lockfile`, sau đó `PORT=3001 pnpm run start:dev`. Kiểm tra bằng `pnpm run check` và `pnpm run build`. Xem [hướng dẫn cho agent](AGENTS.md) trước khi sửa code.
+Dùng Node.js và pnpm (đã thử với Node 26.15.0 và pnpm 12.30.1). Cần Docker Compose để chạy PostgreSQL. Trong repo này, chạy `pnpm install --frozen-lockfile`, `pnpm run db:setup` rồi `PORT=3001 pnpm run start:dev`. Kiểm tra bằng `pnpm run check` và `pnpm run build`. Xem [hướng dẫn cho agent](AGENTS.md) trước khi sửa code.
 
 ## Làm việc với cả backend và frontend
 
@@ -17,7 +17,28 @@ make install
 make check
 ```
 
-Mở `selftask/` trong Codex để làm việc trên cả hai repo. Chạy `make dev` để khởi động API trên cổng 3001 và web trên cổng 3000. Dùng `make be` hoặc `make fe` để chạy riêng, `make build` để build cả hai. Nếu chỉ làm backend, mở trực tiếp `selftask-be/`.
+Mở `selftask/` trong Codex để làm việc trên cả hai repo. Chạy `make dev` để khởi động PostgreSQL, áp dụng migration và chạy API trên cổng 3001 cùng web trên [127.0.0.1:3000](http://127.0.0.1:3000). Chạy `make db` để chuẩn bị riêng database trước khi dùng `make be`. Dùng `make be` hoặc `make fe` để chạy riêng, `make build` để build cả hai. Nếu chỉ làm backend, mở trực tiếp `selftask-be/`.
+
+## Dữ liệu cục bộ
+
+`pnpm run db:setup` tạo mật khẩu ngẫu nhiên trong `.env` nếu file chưa có và biến môi trường chưa đặt. Nếu đã có file, tự đặt `POSTGRES_PASSWORD` trong file đó. Giữ nguyên mật khẩu khi dùng lại volume. Có thể chọn cổng khác bằng `POSTGRES_PORT` (mặc định 5433). Kết nối chỉ dùng `127.0.0.1`. Xem [API Goals](docs/architecture/goals-api.md).
+
+Từ repo backend, dùng `pnpm run db:generate --name ten_thay_doi` sau khi sửa schema, xem lại SQL và chạy `pnpm run db:migrate`. Commit SQL và metadata cùng schema. Test HTTP dùng PGlite trong bộ nhớ nên `pnpm run check` độc lập với dữ liệu cá nhân.
+
+Ctrl+C dừng hai app, PostgreSQL vẫn chạy. Dùng `make db-stop` từ workspace hoặc `docker compose stop db` trong repo này để dừng PostgreSQL và giữ volume.
+
+### Sao lưu và kiểm tra khôi phục
+
+Chạy từ repo backend khi database đang chạy. Đặt file sao lưu ngoài repo và bảo vệ dữ liệu cá nhân. Ví dụ này khôi phục vào database riêng để đối chiếu, không ghi đè dữ liệu đang dùng.
+
+```sh
+umask 077
+backup="$HOME/selftask-$(date +%Y%m%d-%H%M%S).dump"
+docker compose exec -T db pg_dump -U selftask -Fc selftask > "$backup"
+docker compose exec -T db createdb -U selftask selftask_restore &&
+  docker compose exec -T db pg_restore -U selftask -d selftask_restore --exit-on-error < "$backup"
+docker compose exec -T db psql -U selftask -d selftask_restore -c 'select count(*) from goals'
+```
 
 ## Tài liệu NestJS đi kèm
 

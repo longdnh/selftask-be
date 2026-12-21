@@ -2,6 +2,10 @@
 
 [Trạng thái triển khai](../README.md) · [Phạm vi sản phẩm](../../PRODUCT.md)
 
+## Đã triển khai
+
+Tạo, xem và lọc theo nhóm ở trang chủ. Có thể đặt chỉ tiêu tháng hiện tại, kết quả ban đầu, đích, đơn vị và hạn khi tạo. Xem [API và quy tắc thử lại](../architecture/goals-api.md). Ba nhóm ban đầu được tạo sẵn, có thể để mục tiêu chưa phân nhóm. Chưa có sửa, xóa, thêm nhóm, cập nhật kết quả sau khi tạo hoặc đếm buổi từ Planner.
+
 ## Đã thống nhất
 
 Chỉ cần tên để bắt đầu. Số buổi mỗi tháng, kết quả hiện tại, đích cần đạt và hạn hoàn thành đều tùy chọn. Tần suất và kết quả độc lập với nhau.

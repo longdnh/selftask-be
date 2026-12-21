@@ -1,5 +1,5 @@
 # Run from the directory containing both Selftask repositories.
-.PHONY: check build install dev be fe
+.PHONY: check build install db db-stop dev be fe
 
 check:
 	pnpm -C selftask-be run check
@@ -13,7 +13,13 @@ install:
 	pnpm -C selftask-be install --frozen-lockfile
 	pnpm -C selftask-fe install --frozen-lockfile
 
-dev:
+db:
+	pnpm -C selftask-be run db:setup
+
+db-stop:
+	cd selftask-be && docker compose stop db
+
+dev: db
 	$(MAKE) -j2 be fe
 
 be:

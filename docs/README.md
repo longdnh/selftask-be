@@ -6,20 +6,19 @@ Selftask là ứng dụng cá nhân giúp tự xếp lịch tháng, đánh dấu
 
 | Việc cần làm | Đọc trước | Trạng thái triển khai |
 | --- | --- | --- |
-| Tạo mục tiêu, đặt số buổi, ghi kết quả | [Goals · Mục tiêu](features/goals.md) | Chưa triển khai |
+| Tạo mục tiêu, đặt số buổi, ghi kết quả | [Goals · Mục tiêu](features/goals.md) · [API](architecture/goals-api.md) | Một phần, tạo và xem danh sách |
 | Phân bổ hoạt động, đổi ngày, cam kết hay linh hoạt | [Planner · Lịch tháng](features/planner.md) | Chưa triển khai |
 | Đánh dấu một hoạt động, bỏ qua, xử lý cuối ngày | [Today · Hôm nay](features/today.md) | Chưa triển khai |
 | Tính tỷ lệ giữ cam kết, đếm buổi và ngày | [Insights · Thống kê](features/insights.md) | Chưa triển khai |
+| Tra ERD, khóa, chỉ tiêu theo tháng, ngày địa phương và buổi bù | [Thiết kế cơ sở dữ liệu](architecture/database.md) · [SQL thử nghiệm](architecture/database-check.sql) | Đã chạy 4 bảng Goals trên PostgreSQL. Hoạt động còn ở thiết kế |
 | Tìm thay đổi đã làm, lý do, commit và kiểm chứng | [Lịch sử triển khai](implementation-history.md) | Theo từng thay đổi |
 | Tiếp tục phát triển MVP | [Luồng đầu tiên và những quyết định còn mở](first-flow.md) | Đề xuất |
 
 ## Điểm vào code hiện tại
 
-Đường dẫn dưới đây tính từ thư mục chứa hai repo. Backend và frontend còn ở mức ứng dụng mẫu.
-
-- **API** đi từ `selftask-be/src/main.ts` qua `src/app.module.ts` đến `src/app.controller.ts` và `src/app.service.ts` trong repo backend. `GET /` trả về `Hello World!`. Xem `selftask-be/test/app.e2e-spec.ts` để kiểm tra hành vi HTTP.
-- **Web** có trang mẫu `selftask-fe/app/page.tsx`, layout ở `selftask-fe/app/layout.tsx` và CSS ở `selftask-fe/app/globals.css`. Chưa có lời gọi API nghiệp vụ hay bộ test UI.
-- **Dữ liệu** chưa có schema, migration hoặc cơ chế lưu mục tiêu. Các khái niệm trong tài liệu tính năng chưa phải tên bảng hay endpoint.
+- **Backend** nhận `GET /categories`, `GET /goals` và `POST /goals` trong `selftask-be/src/goals/`. Test HTTP tại `selftask-be/test/app.e2e-spec.ts`.
+- **Frontend** có trang `selftask-fe/app/page.tsx`, form và bộ lọc trong `selftask-fe/app/goal-board.tsx`. Xem rewrite tại `selftask-fe/next.config.ts`.
+- **Dữ liệu** dùng Drizzle trong `selftask-be/src/database/` và migration ở `selftask-be/drizzle/`. Từ workspace chạy `make dev` để chuẩn bị PostgreSQL và khởi động hai app. `make db-stop` dừng database và giữ volume.
 
 ## Cách dùng và cập nhật
 

@@ -10,7 +10,7 @@ Thư mục `selftask/` chứa hai repo Git độc lập. Các đường dẫn b�
 
 | Phạm vi | Đọc trước khi sửa | Chạy local | Kiểm tra riêng |
 | --- | --- | --- | --- |
-| API NestJS | `selftask-be/AGENTS.md` | `make be` trên 3001 | `pnpm -C selftask-be run check` |
+| API NestJS | `selftask-be/AGENTS.md` | `make db` rồi `make be` trên 3001 | `pnpm -C selftask-be run check` |
 | Web Next.js | `selftask-fe/AGENTS.md` | `make fe` trên 3000 | `pnpm -C selftask-fe run check` |
 
 ## Cách làm việc
@@ -19,7 +19,7 @@ Thư mục `selftask/` chứa hai repo Git độc lập. Các đường dẫn b�
 2. Tìm luồng hiện có và tiêu chí nghiệm thu. Với việc chạm cả hai repo, xác định phương thức HTTP, đường dẫn, payload, kết quả, mã lỗi và quyền truy cập từ controller, test và nơi gọi API. Phân biệt API đã có với API đang đề xuất.
 3. Giữ thay đổi trong phạm vi đã giao. Nếu được giao cả hai phía, cập nhật test HTTP, backend và nơi gọi ở frontend cùng nhau. Nếu chỉ sửa một phía, ghi rõ ảnh hưởng lên phía còn lại. Tránh thêm thư viện hoặc tầng trừu tượng khi chưa có nhu cầu cụ thể.
 4. Dùng pnpm riêng trong mỗi repo, giữ riêng hai lockfile. Không ghi bí mật vào tài liệu hay mã nguồn. Khi cần cài từ đầu chạy `make install`.
-5. Chạy kiểm tra riêng cho repo vừa sửa hoặc `make check` cho cả hai. Dùng `make build` để kiểm tra bản production. Với tính năng full-stack, chạy `make dev` để khởi động cả hai app, thử luồng thật và ít nhất một trường hợp lỗi liên quan.
+5. Chạy kiểm tra riêng cho repo vừa sửa hoặc `make check` cho cả hai. Dùng `make build` để kiểm tra bản production. Với tính năng full-stack, chạy `make dev` để khởi động PostgreSQL, áp dụng migration và chạy cả hai app, thử luồng thật và ít nhất một trường hợp lỗi liên quan.
 6. Xem diff theo từng repo. Báo ngắn gọn bằng ngôn ngữ của người dùng về thay đổi, lệnh đã chạy, kết quả và phần chưa kiểm chứng.
 
 ## Ví dụ giao việc

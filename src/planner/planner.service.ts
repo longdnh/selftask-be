@@ -10,13 +10,21 @@ import {
   goals as g,
   monthlyTargets as t,
 } from '../database/schema.js';
-import type { Session } from './planner.schemas.js';
+import type { Session, Completion } from './planner.schemas.js';
 
 export function localDay(now = new Date()) {
   return new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Asia/Ho_Chi_Minh',
   }).format(now);
 }
+export function completionTime(
+  previous: Date | null,
+  completed: boolean,
+  now: Date,
+) {
+  return completed ? (previous ?? now) : null;
+}
+
 @Injectable()
 export class PlannerService {
   constructor(private readonly database: Database) {}
@@ -47,6 +55,31 @@ export class PlannerService {
       .orderBy(a.scheduledOn, a.id);
     return { today, month, goals, activities };
   }
+  async complete(id: string, input: Completion) {
+    return this.database.db.transaction(async (tx) => {
+      const byId = eq(a.id, id);
+      const [old] = await tx.select().from(a).where(byId).for('update');
+      if (!old) throw new NotFoundException('Không tìm thấy buổi');
+      const now = new Date();
+      if (old.scheduledOn > localDay(now))
+        throw new ConflictException('Buổi chưa đến ngày');
+      if (
+        old.scheduledOn !== input.scheduledOn ||
+        old.goalId !== input.goalId ||
+        old.commitment !== input.commitment
+      )
+        throw new ConflictException('Lịch đã thay đổi');
+      const checkedAt = completionTime(old.checkedAt, input.completed, now);
+      if (checkedAt === old.checkedAt) return old;
+      const [updated] = await tx
+        .update(a)
+        .set({ checkedAt })
+        .where(byId)
+        .returning();
+      return updated;
+    });
+  }
+
   async write(id: string, data: Session | null, creating: boolean) {
     return this.database.db.transaction(async (tx) => {
       const today = localDay();

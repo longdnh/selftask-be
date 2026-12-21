@@ -10,7 +10,7 @@ Trang chủ có hai danh sách **Đang theo dõi** và **Đã lưu trữ**. Có 
 - **Kết quả** cho phép ghi một số đo mới và xem lịch sử theo thời gian, mới nhất trước. Kết quả ban đầu khi tạo cũng xuất hiện trong lịch sử. Có thể bổ sung đơn vị còn thiếu. Khi đã có cả đơn vị và số đo, đơn vị được khóa để các lần đo vẫn so sánh được.
 - **Lưu trữ** cần xác nhận. Mục tiêu vẫn giữ chỉ tiêu và lịch sử. Trong **Đã lưu trữ**, có thể xem lại kết quả và **Khôi phục** để tiếp tục sửa hoặc ghi thêm.
 
-Chưa có xóa vĩnh viễn, sửa số đo cũ, thêm nhóm, sao chép chỉ tiêu sang tháng khác hay đếm buổi từ lịch.
+Chưa có xóa vĩnh viễn, sửa số đo cũ, thêm nhóm, sao chép chỉ tiêu sang tháng khác hay hiển thị số buổi hoàn thành ngay trên thẻ mục tiêu. Có thể xem số buổi trong [Today](today.md) và [Planner](planner.md).
 
 ## Đã thống nhất
 

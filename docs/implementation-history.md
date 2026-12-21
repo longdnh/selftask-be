@@ -6,6 +6,8 @@ Tra theo tên tính năng trong [mục lục](README.md). Đường dẫn mã ng
 
 | Ngày | Repo và commit | Hạng mục | Thay đổi |
 | --- | --- | --- | --- |
+| 2026-12-21 | `selftask-be` · `e453995` | Planner | API lịch và migration 0002. Đã kiểm tra nâng cấp và gửi lại yêu cầu. |
+| 2026-12-21 | `selftask-fe` · `3c0ce0f` | Planner | Lịch tháng và phân bổ. Đã thử Chromium gồm dời qua tháng và gỡ buổi. |
 | 2026-12-21 | `selftask-fe` · `2ec86f5` | Goals | Form tạo và sửa, hộp thoại kết quả, lưu trữ và khôi phục trong `selftask-fe/app/`. Đã thử Chromium, gồm gửi lại sau mất phản hồi. |
 | 2026-12-21 | `selftask-be` · `bcfb5f0` | Goals | [API](architecture/goals-api.md) sửa, lưu trữ, khôi phục và ghi kết quả. Đã thử nâng cấp bằng `0001_archive_goals.sql` trên DB có dữ liệu. |
 | 2026-12-21 | `selftask-fe` · `dcb4b66` | Goals | Tạo, lọc và xem mục tiêu ở `selftask-fe/app/goal-board.tsx`. Đã thử trên Chromium với DB riêng, gồm mất phản hồi sau khi lưu. |
@@ -21,8 +23,8 @@ Kiểm tra ngày 20/12/2026 đã xác nhận 32 liên kết nội bộ và 4 mã
 
 ## Chưa commit trong workspace
 
-- **2026-12-21 · Planner · BE** — [Lịch tháng](features/planner.md) tại `selftask-be/src/planner/`, migration `selftask-be/drizzle/0002_planner.sql`. Test mốc nửa đêm ở `planner.service.spec.ts`, HTTP tại `selftask-be/test/app.e2e-spec.ts`. Đã chạy `make db`, `make check` và `make build`. Đã thử nâng cấp từ DB có mục tiêu và chạy migration hai lần.
-- **2026-12-21 · Planner · FE** — `selftask-fe/app/planner/` cho xếp, sửa, gỡ và xem phân bổ. Đã thử trên Chromium với PostgreSQL riêng, gồm gửi lại sau mất phản hồi, hai buổi cùng ngày, hủy sửa, chuyển tháng, gỡ buổi, tải lại và kiểm tra chiều rộng 320–1340 px. Kịch bản UI chạy tạm. Chưa có lịch lặp hoặc đánh dấu hoàn thành.
+- **2026-12-21 · Today · BE** — [API hoàn thành và hoàn tác](features/today.md) ở `selftask-be/src/planner/`, dùng lại checked_at. Test tại `planner.service.spec.ts` và `selftask-be/test/app.e2e-spec.ts` gồm thử lại, ghi nhận muộn qua tháng, chặn ngày tương lai và lịch đã thay đổi.
+- **2026-12-21 · Today · FE** — `selftask-fe/app/today/`, `app/activities.tsx` và `app/planner/planner.tsx`. Đã chạy `make check`, `make build` và Chromium với DB riêng, gồm ngày trống, hai mức cam kết, mất phản hồi, tải lại, hoàn tác và kiểm tra chiều rộng 320–1340 px. Kịch bản UI chạy tạm. Chưa thử để trình duyệt mở qua nửa đêm thật.
 
 ## Cách ghi thay đổi tiếp theo
 

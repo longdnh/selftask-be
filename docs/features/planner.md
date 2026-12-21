@@ -4,9 +4,9 @@
 
 ## Đã triển khai
 
-Tại `/planner`, chọn ngày từ hôm nay, mục tiêu đang theo dõi và mức Cam kết hoặc Linh hoạt. Mặc định là Cam kết. Mỗi buổi độc lập, kể cả nhiều buổi cùng mục tiêu và ngày. Sửa để đổi ngày, mục tiêu, mức cam kết hoặc xác nhận gỡ. Trước khi lưu, xem phân bổ dự kiến cho cả mục tiêu và tháng bị ảnh hưởng. Hủy giữ nguyên lịch. Chỉ tiêu lấy riêng từng tháng. Bảng phân bổ đếm số buổi đã xếp, chưa đo số buổi hoàn thành.
+Tại `/planner`, chọn ngày từ hôm nay, mục tiêu đang theo dõi và mức Cam kết hoặc Linh hoạt. Mặc định là Cam kết. Mỗi buổi độc lập, kể cả nhiều buổi cùng mục tiêu và ngày. Sửa để đổi ngày, mục tiêu, mức cam kết hoặc xác nhận gỡ. Trước khi lưu, xem phân bổ dự kiến cho cả mục tiêu và tháng bị ảnh hưởng. Hủy giữ nguyên lịch. Chỉ tiêu lấy riêng từng tháng. Bảng phân bổ đếm số buổi đã xếp, hiển thị riêng số buổi đã hoàn thành.
 
-Ngày tính theo Asia/Ho_Chi_Minh. Buổi đã qua hoặc hoàn thành chỉ xem được. Lưu trữ mục tiêu giữ các buổi cũ. Buổi tương lai của mục tiêu đã lưu trữ có thể gỡ hoặc chuyển sang mục tiêu đang theo dõi. Chưa có lịch lặp, buổi bù hoặc đánh dấu hoàn thành.
+Ngày tính theo Asia/Ho_Chi_Minh. Buổi đã qua hoặc hoàn thành bị khóa sửa lịch. Xem [Today](today.md) để ghi nhận muộn và hoàn tác. Lưu trữ mục tiêu giữ các buổi cũ. Buổi tương lai của mục tiêu đã lưu trữ có thể gỡ hoặc chuyển sang mục tiêu đang theo dõi. Chưa có lịch lặp hoặc buổi bù.
 
 ### API nội bộ
 

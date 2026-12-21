@@ -16,3 +16,6 @@ export const session = z.strictObject({
 });
 export const create = session.extend({ id });
 export type Session = z.infer<typeof session>;
+
+export const completion = session.extend({ completed: z.boolean() });
+export type Completion = z.infer<typeof completion>;

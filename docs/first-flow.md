@@ -1,6 +1,6 @@
 # Luồng đầu tiên của Selftask
 
-[Mục lục](README.md) · Đề xuất thứ tự phát triển. Bước 1 và 2 đã chạy được trên web và API. Tiếp theo là đánh dấu trong Today.
+[Mục lục](README.md) · Đề xuất thứ tự phát triển. Đã có Goals, Planner và Today. Còn thiếu báo cáo Insights ở bước 4.
 
 ## Trải nghiệm cần kiểm chứng
 
@@ -14,7 +14,7 @@ Một người dùng mới có thể tạo mục tiêu, xếp lịch cho hôm na
 
 ## Bước kỹ thuật tiếp theo
 
-Đã có [bản thiết kế dữ liệu và ERD](architecture/database.md). Bước tiếp theo là dùng các buổi đã xếp trong Planner để hiển thị Today và cập nhật checked_at. Xem [API Goals hiện tại](architecture/goals-api.md). Ba khái niệm có vai trò khác nhau.
+Đã có [bản thiết kế dữ liệu và ERD](architecture/database.md). Bước tiếp theo là tính thống kê theo ngày đã xếp và trạng thái hoàn thành. Xem [API Goals hiện tại](architecture/goals-api.md). Ba khái niệm có vai trò khác nhau.
 
 | Khái niệm | Dữ liệu cần phân biệt | Lý do |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Hai migration Goals và migration Planner đã chạy trên PostgreSQL. Bản SQ
 ## Thứ tự đề xuất
 
 1. Đã kiểm tra tạo, sửa, ghi kết quả, lưu trữ, khôi phục mục tiêu qua API và giao diện, gồm cả tên rỗng, lỗi lưu và tải lại trang.
-2. Đã kiểm tra xếp hai hoạt động cùng ngày và gửi lại yêu cầu. Còn thiếu thao tác cập nhật trạng thái.
+2. Đã kiểm tra xếp hai hoạt động cùng ngày và gửi lại yêu cầu. Đã kiểm tra đánh dấu và hoàn tác độc lập.
 3. Thêm thống kê cơ bản theo các ví dụ nghiệm thu. Sau đó mở rộng lịch lặp lại và cảnh báo phân bổ.
 
 Việc tích hợp đăng nhập, tự động xếp lịch và soạn lộ trình học nằm ngoài luồng này.

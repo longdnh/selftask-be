@@ -357,4 +357,82 @@ describe('Selftask HTTP', () => {
     );
     await api.delete(key).expect(409);
   });
+  it('checks and undoes one session without changing its neighbours or measurements', async () => {
+    const api = request(app.getHttpServer());
+    const goalId = randomUUID(),
+      id = randomUUID(),
+      other = randomUUID();
+    await api
+      .post('/goals')
+      .send({ id: goalId, name: 'Run', currentValue: 4 })
+      .expect(201);
+    const {
+      body: { today },
+    } = await api.get('/activities').expect(200);
+    const session = { goalId, scheduledOn: today, commitment: 'committed' };
+    await api
+      .post('/activities')
+      .send({ ...session, id })
+      .expect(201);
+    await api
+      .post('/activities')
+      .send({ ...session, id: other, commitment: 'flexible' })
+      .expect(201);
+    const url = '/activities/' + id + '/completion';
+    const check = { ...session, completed: true };
+    await api
+      .patch(url)
+      .send({ ...check, completed: 1 })
+      .expect(400);
+    await api
+      .patch(url)
+      .send({ ...check, commitment: 'flexible' })
+      .expect(409);
+    const { body } = await api.patch(url).send(check).expect(200);
+    expect(body).toEqual({ ...session, id, checkedAt: expect.any(String) });
+    await api.patch(url).send(check).expect(200, body);
+    await api.delete('/activities/' + id).expect(409);
+    const { body: plan } = await api.get('/activities');
+    expect(plan.activities).toContainEqual(body);
+    expect(plan.activities).toContainEqual(
+      expect.objectContaining({ id: other, checkedAt: null }),
+    );
+    expect((await api.get('/goals/' + goalId + '/progress')).body).toHaveLength(
+      1,
+    );
+    await api
+      .patch(url)
+      .send({ ...check, completed: false })
+      .expect(200, { ...body, checkedAt: null });
+    await api.delete('/activities/' + id).expect(200);
+    await api.patch(url).send(check).expect(404);
+  });
+  it('rejects future checks and attributes late entries to their scheduled month', async () => {
+    const api = request(app.getHttpServer());
+    const id = randomUUID(),
+      goalId = randomUUID();
+    await api.post('/goals').send({ id: goalId, name: 'Study' }).expect(201);
+    const data = { goalId, scheduledOn: '2098-01-01', commitment: 'flexible' };
+    await api
+      .post('/activities')
+      .send({ ...data, id })
+      .expect(201);
+    const url = '/activities/' + id + '/completion';
+    await api
+      .patch(url)
+      .send({ ...data, completed: true })
+      .expect(409);
+    await client.query(
+      "UPDATE activities SET scheduled_on='2020-01-31' WHERE id=$1",
+      [id],
+    );
+    const { body } = await api
+      .patch(url)
+      .send({ ...data, scheduledOn: '2020-01-31', completed: true })
+      .expect(200);
+    expect(body.checkedAt).toBeTruthy();
+    expect(
+      (await api.get('/activities?month=2020-01')).body.activities,
+    ).toContainEqual(body);
+  });
 });
